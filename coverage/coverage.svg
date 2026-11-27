@@ -1,0 +1,294 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="284" viewBox="0 0 860 284" role="img" aria-label="Detection coverage: 15 rules, 19 ATT&amp;CK techniques">
+<defs>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8B5CF6"/><stop offset="1" stop-color="#EC4899"/></linearGradient>
+<linearGradient id="edge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7C3AED"/><stop offset=".5" stop-color="#DB2777"/><stop offset="1" stop-color="#7C3AED"/></linearGradient>
+<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect x=".5" y=".5" width="859" height="283" rx="14" fill="#0d1117" stroke="#30363d"/>
+<rect x="28" y="0" width="804" height="2" fill="url(#edge)"/>
+<text x="28" y="40" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="12" letter-spacing="2.5" fill="#A78BFA">DETECTION COVERAGE</text>
+<text x="832" y="40" text-anchor="end" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="11" fill="#6e7681">MITRE ATT&amp;CK v20.1 · 2026-11-27</text>
+<text x="28.0" y="92" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="38" font-weight="700" fill="#f0f6fc">15</text>
+<text x="28.0" y="114" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12.5" fill="#8b949e">detections</text>
+<text x="229.0" y="92" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="38" font-weight="700" fill="#f0f6fc">19</text>
+<text x="229.0" y="114" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12.5" fill="#8b949e">ATT&amp;CK techniques</text>
+<text x="430.0" y="92" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="38" font-weight="700" fill="#f0f6fc">9/15</text>
+<text x="430.0" y="114" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12.5" fill="#8b949e">tactics</text>
+<text x="631.0" y="92" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="38" font-weight="700" fill="#f0f6fc">100%</text>
+<text x="631.0" y="114" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12.5" fill="#8b949e">tested on every commit</text>
+<rect x="28.0" y="150" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="38.0" y="150" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="48.0" y="150" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="58.0" y="150" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="68.0" y="150" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="28.0" y="160" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="38.0" y="160" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="48.0" y="160" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="58.0" y="160" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="68.0" y="160" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="28.0" y="170" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="38.0" y="170" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<text x="52.0" y="236" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="10" fill="#6e7681">Recon</text>
+<rect x="82.0" y="150" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="92.0" y="150" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="102.0" y="150" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="112.0" y="150" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="122.0" y="150" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="82.0" y="160" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="92.0" y="160" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="102.0" y="160" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="112.0" y="160" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<text x="106.0" y="236" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="10" fill="#6e7681">Res. Dev</text>
+<rect x="136.0" y="150" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="146.0" y="150" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="156.0" y="150" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="166.0" y="150" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="176.0" y="150" width="8" height="8" rx="2" fill="url(#g)" opacity="0.85" filter="url(#glow)"><title>T1190 Exploit Public-Facing Application — 1 rule(s)</title><animate attributeName="opacity" from="0" to="0.85" dur=".5s" begin="0.25s" fill="freeze"/></rect>
+<rect x="136.0" y="160" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="146.0" y="160" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="156.0" y="160" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="166.0" y="160" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="176.0" y="160" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="136.0" y="170" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<text x="160.0" y="236" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="10" fill="#c9d1d9">Initial</text>
+<rect x="190.0" y="150" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="200.0" y="150" width="8" height="8" rx="2" fill="url(#g)" opacity="0.85" filter="url(#glow)"><title>T1053 Scheduled Task/Job — 1 rule(s)</title><animate attributeName="opacity" from="0" to="0.85" dur=".5s" begin="0.31s" fill="freeze"/></rect>
+<rect x="210.0" y="150" width="8" height="8" rx="2" fill="url(#g)" opacity="1.00" filter="url(#glow)"><title>T1059 Command and Scripting Interpreter — 2 rule(s)</title><animate attributeName="opacity" from="0" to="1.00" dur=".5s" begin="0.37s" fill="freeze"/></rect>
+<rect x="220.0" y="150" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="230.0" y="150" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="190.0" y="160" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="200.0" y="160" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="210.0" y="160" width="8" height="8" rx="2" fill="url(#g)" opacity="0.85" filter="url(#glow)"><title>T1197 BITS Jobs — 1 rule(s)</title><animate attributeName="opacity" from="0" to="0.85" dur=".5s" begin="0.43s" fill="freeze"/></rect>
+<rect x="220.0" y="160" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="230.0" y="160" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="190.0" y="170" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="200.0" y="170" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="210.0" y="170" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="220.0" y="170" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="230.0" y="170" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="190.0" y="180" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="200.0" y="180" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="210.0" y="180" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="220.0" y="180" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="230.0" y="180" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="190.0" y="190" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="200.0" y="190" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<text x="214.0" y="236" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="10" fill="#c9d1d9">Exec</text>
+<rect x="244.0" y="150" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="254.0" y="150" width="8" height="8" rx="2" fill="url(#g)" opacity="0.85" filter="url(#glow)"><title>T1053 Scheduled Task/Job — 1 rule(s)</title><animate attributeName="opacity" from="0" to="0.85" dur=".5s" begin="0.49s" fill="freeze"/></rect>
+<rect x="264.0" y="150" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="274.0" y="150" width="8" height="8" rx="2" fill="url(#g)" opacity="1.00" filter="url(#glow)"><title>T1098 Account Manipulation — 2 rule(s)</title><animate attributeName="opacity" from="0" to="1.00" dur=".5s" begin="0.55s" fill="freeze"/></rect>
+<rect x="284.0" y="150" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="244.0" y="160" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="254.0" y="160" width="8" height="8" rx="2" fill="url(#g)" opacity="0.85" filter="url(#glow)"><title>T1136 Create Account — 1 rule(s)</title><animate attributeName="opacity" from="0" to="0.85" dur=".5s" begin="0.61s" fill="freeze"/></rect>
+<rect x="264.0" y="160" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="274.0" y="160" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="284.0" y="160" width="8" height="8" rx="2" fill="url(#g)" opacity="0.85" filter="url(#glow)"><title>T1197 BITS Jobs — 1 rule(s)</title><animate attributeName="opacity" from="0" to="0.85" dur=".5s" begin="0.67s" fill="freeze"/></rect>
+<rect x="244.0" y="170" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="254.0" y="170" width="8" height="8" rx="2" fill="url(#g)" opacity="0.85" filter="url(#glow)"><title>T1505 Server Software Component — 1 rule(s)</title><animate attributeName="opacity" from="0" to="0.85" dur=".5s" begin="0.73s" fill="freeze"/></rect>
+<rect x="264.0" y="170" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="274.0" y="170" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="284.0" y="170" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="244.0" y="180" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="254.0" y="180" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="264.0" y="180" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="274.0" y="180" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="284.0" y="180" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="244.0" y="190" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="254.0" y="190" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<text x="268.0" y="236" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="10" fill="#c9d1d9">Persist</text>
+<rect x="298.0" y="150" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="308.0" y="150" width="8" height="8" rx="2" fill="url(#g)" opacity="0.85" filter="url(#glow)"><title>T1053 Scheduled Task/Job — 1 rule(s)</title><animate attributeName="opacity" from="0" to="0.85" dur=".5s" begin="0.79s" fill="freeze"/></rect>
+<rect x="318.0" y="150" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="328.0" y="150" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="338.0" y="150" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="298.0" y="160" width="8" height="8" rx="2" fill="url(#g)" opacity="1.00" filter="url(#glow)"><title>T1098 Account Manipulation — 2 rule(s)</title><animate attributeName="opacity" from="0" to="1.00" dur=".5s" begin="0.85s" fill="freeze"/></rect>
+<rect x="308.0" y="160" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="318.0" y="160" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="328.0" y="160" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="338.0" y="160" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="298.0" y="170" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="308.0" y="170" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="318.0" y="170" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<text x="322.0" y="236" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="10" fill="#c9d1d9">Priv. Esc</text>
+<rect x="352.0" y="150" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="362.0" y="150" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="372.0" y="150" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="382.0" y="150" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="392.0" y="150" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="352.0" y="160" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="362.0" y="160" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="372.0" y="160" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="382.0" y="160" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="392.0" y="160" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="352.0" y="170" width="8" height="8" rx="2" fill="url(#g)" opacity="0.85" filter="url(#glow)"><title>T1197 BITS Jobs — 1 rule(s)</title><animate attributeName="opacity" from="0" to="0.85" dur=".5s" begin="0.91s" fill="freeze"/></rect>
+<rect x="362.0" y="170" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="372.0" y="170" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="382.0" y="170" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="392.0" y="170" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="352.0" y="180" width="8" height="8" rx="2" fill="url(#g)" opacity="0.85" filter="url(#glow)"><title>T1218 System Binary Proxy Execution — 1 rule(s)</title><animate attributeName="opacity" from="0" to="0.85" dur=".5s" begin="0.97s" fill="freeze"/></rect>
+<rect x="362.0" y="180" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="372.0" y="180" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="382.0" y="180" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="392.0" y="180" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="352.0" y="190" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="362.0" y="190" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="372.0" y="190" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="382.0" y="190" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="392.0" y="190" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="352.0" y="200" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="362.0" y="200" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="372.0" y="200" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="382.0" y="200" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="392.0" y="200" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="352.0" y="210" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<text x="376.0" y="236" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="10" fill="#c9d1d9">Stealth</text>
+<rect x="406.0" y="150" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="416.0" y="150" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="426.0" y="150" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="436.0" y="150" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="446.0" y="150" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="406.0" y="160" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="416.0" y="160" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="426.0" y="160" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="436.0" y="160" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="446.0" y="160" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="406.0" y="170" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="416.0" y="170" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="426.0" y="170" width="8" height="8" rx="2" fill="url(#g)" opacity="1.00" filter="url(#glow)"><title>T1685 Disable or Modify Tools — 2 rule(s)</title><animate attributeName="opacity" from="0" to="1.00" dur=".5s" begin="1.03s" fill="freeze"/></rect>
+<rect x="436.0" y="170" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="446.0" y="170" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="406.0" y="180" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="416.0" y="180" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="426.0" y="180" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<text x="430.0" y="236" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="10" fill="#c9d1d9">Def. Imp</text>
+<rect x="460.0" y="150" width="8" height="8" rx="2" fill="url(#g)" opacity="1.00" filter="url(#glow)"><title>T1003 OS Credential Dumping — 2 rule(s)</title><animate attributeName="opacity" from="0" to="1.00" dur=".5s" begin="1.09s" fill="freeze"/></rect>
+<rect x="470.0" y="150" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="480.0" y="150" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="490.0" y="150" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="500.0" y="150" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="460.0" y="160" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="470.0" y="160" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="480.0" y="160" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="490.0" y="160" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="500.0" y="160" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="460.0" y="170" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="470.0" y="170" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="480.0" y="170" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="490.0" y="170" width="8" height="8" rx="2" fill="url(#g)" opacity="0.85" filter="url(#glow)"><title>T1558 Steal or Forge Kerberos Tickets — 1 rule(s)</title><animate attributeName="opacity" from="0" to="0.85" dur=".5s" begin="1.15s" fill="freeze"/></rect>
+<rect x="500.0" y="170" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="460.0" y="180" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="470.0" y="180" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="480.0" y="180" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<text x="484.0" y="236" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="10" fill="#c9d1d9">Creds</text>
+<rect x="514.0" y="150" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="524.0" y="150" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="534.0" y="150" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="544.0" y="150" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="554.0" y="150" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="514.0" y="160" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="524.0" y="160" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="534.0" y="160" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="544.0" y="160" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="554.0" y="160" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="514.0" y="170" width="8" height="8" rx="2" fill="url(#g)" opacity="0.85" filter="url(#glow)"><title>T1069 Permission Groups Discovery — 1 rule(s)</title><animate attributeName="opacity" from="0" to="0.85" dur=".5s" begin="1.21s" fill="freeze"/></rect>
+<rect x="524.0" y="170" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="534.0" y="170" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="544.0" y="170" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="554.0" y="170" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="514.0" y="180" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="524.0" y="180" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="534.0" y="180" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="544.0" y="180" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="554.0" y="180" width="8" height="8" rx="2" fill="url(#g)" opacity="0.85" filter="url(#glow)"><title>T1482 Domain Trust Discovery — 1 rule(s)</title><animate attributeName="opacity" from="0" to="0.85" dur=".5s" begin="1.27s" fill="freeze"/></rect>
+<rect x="514.0" y="190" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="524.0" y="190" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="534.0" y="190" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="544.0" y="190" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="554.0" y="190" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="514.0" y="200" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="524.0" y="200" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="534.0" y="200" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="544.0" y="200" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="554.0" y="200" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="514.0" y="210" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="524.0" y="210" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="534.0" y="210" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="544.0" y="210" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<text x="538.0" y="236" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="10" fill="#c9d1d9">Discovery</text>
+<rect x="568.0" y="150" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="578.0" y="150" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="588.0" y="150" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="598.0" y="150" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="608.0" y="150" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="568.0" y="160" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="578.0" y="160" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="588.0" y="160" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="598.0" y="160" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<text x="592.0" y="236" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="10" fill="#6e7681">Lateral</text>
+<rect x="622.0" y="150" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="632.0" y="150" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="642.0" y="150" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="652.0" y="150" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="662.0" y="150" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="622.0" y="160" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="632.0" y="160" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="642.0" y="160" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="652.0" y="160" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="662.0" y="160" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="622.0" y="170" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="632.0" y="170" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="642.0" y="170" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="652.0" y="170" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="662.0" y="170" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="622.0" y="180" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="632.0" y="180" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<text x="646.0" y="236" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="10" fill="#6e7681">Collect</text>
+<rect x="676.0" y="150" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="686.0" y="150" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="696.0" y="150" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="706.0" y="150" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="716.0" y="150" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="676.0" y="160" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="686.0" y="160" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="696.0" y="160" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="706.0" y="160" width="8" height="8" rx="2" fill="url(#g)" opacity="1.00" filter="url(#glow)"><title>T1105 Ingress Tool Transfer — 2 rule(s)</title><animate attributeName="opacity" from="0" to="1.00" dur=".5s" begin="1.33s" fill="freeze"/></rect>
+<rect x="716.0" y="160" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="676.0" y="170" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="686.0" y="170" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="696.0" y="170" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="706.0" y="170" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="716.0" y="170" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="676.0" y="180" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="686.0" y="180" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="696.0" y="180" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<text x="700.0" y="236" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="10" fill="#c9d1d9">C2</text>
+<rect x="730.0" y="150" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="740.0" y="150" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="750.0" y="150" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="760.0" y="150" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="770.0" y="150" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="730.0" y="160" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="740.0" y="160" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="750.0" y="160" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="760.0" y="160" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="770.0" y="160" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<text x="754.0" y="236" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="10" fill="#6e7681">Exfil</text>
+<rect x="784.0" y="150" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="794.0" y="150" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="804.0" y="150" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="814.0" y="150" width="8" height="8" rx="2" fill="url(#g)" opacity="0.85" filter="url(#glow)"><title>T1490 Inhibit System Recovery — 1 rule(s)</title><animate attributeName="opacity" from="0" to="0.85" dur=".5s" begin="1.39s" fill="freeze"/></rect>
+<rect x="824.0" y="150" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="784.0" y="160" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="794.0" y="160" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="804.0" y="160" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="814.0" y="160" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="824.0" y="160" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="784.0" y="170" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="794.0" y="170" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="804.0" y="170" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="814.0" y="170" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<rect x="824.0" y="170" width="8" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width=".6"/>
+<text x="808.0" y="236" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="10" fill="#c9d1d9">Impact</text>
+<text x="28" y="266" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#6e7681">Each lit cell is an ATT&amp;CK technique with at least one tested Sigma rule · 61 attack and benign test events · validated with pySigma</text>
+</svg>

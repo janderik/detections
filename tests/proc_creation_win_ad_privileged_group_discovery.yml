@@ -1,0 +1,23 @@
+rule: rules/windows/process_creation/proc_creation_win_ad_privileged_group_discovery.yml
+should_match:
+    - description: Domain Admins enumeration
+      event:
+          Image: 'C:\Windows\System32\net.exe'
+          CommandLine: 'net group "Domain Admins" /domain'
+    - description: Brazilian Portuguese Domain Admins name
+      event:
+          Image: 'C:\Windows\System32\net.exe'
+          CommandLine: 'net group "Admins. do domínio" /domain'
+    - description: Trust discovery with nltest
+      event:
+          Image: 'C:\Windows\System32\nltest.exe'
+          CommandLine: 'nltest /domain_trusts /all_trusts'
+should_not_match:
+    - description: Querying a regular domain group
+      event:
+          Image: 'C:\Windows\System32\net.exe'
+          CommandLine: 'net group "Financeiro" /domain'
+    - description: nltest checking secure channel
+      event:
+          Image: 'C:\Windows\System32\nltest.exe'
+          CommandLine: 'nltest /sc_query:CORP'

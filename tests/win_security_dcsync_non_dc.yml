@@ -1,0 +1,21 @@
+rule: rules/windows/builtin/security/win_security_dcsync_non_dc.yml
+should_match:
+    - description: User account requesting replication of secrets
+      event:
+          EventID: 4662
+          AccessMask: '0x100'
+          Properties: '%%7688 {1131f6ad-9c07-11d1-f79f-00c04fc2dcd2} {19195a5b-6da0-11d0-afd3-00c04fd930c9}'
+          SubjectUserName: 'joao.silva'
+should_not_match:
+    - description: Domain controller replicating normally
+      event:
+          EventID: 4662
+          AccessMask: '0x100'
+          Properties: '{1131f6ad-9c07-11d1-f79f-00c04fc2dcd2}'
+          SubjectUserName: 'DC02$'
+    - description: Entra Connect sync account
+      event:
+          EventID: 4662
+          AccessMask: '0x100'
+          Properties: '{1131f6aa-9c07-11d1-f79f-00c04fc2dcd2}'
+          SubjectUserName: 'MSOL_8c2f1a7b3d4e'

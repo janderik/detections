@@ -1,0 +1,23 @@
+rule: rules/windows/process_creation/proc_creation_win_inhibit_system_recovery.yml
+should_match:
+    - description: vssadmin quietly deleting all shadows
+      event:
+          Image: 'C:\Windows\System32\vssadmin.exe'
+          CommandLine: 'vssadmin.exe Delete Shadows /All /Quiet'
+    - description: bcdedit disabling recovery
+      event:
+          Image: 'C:\Windows\System32\bcdedit.exe'
+          CommandLine: 'bcdedit /set {default} recoveryenabled No'
+    - description: PowerShell removing shadow copies through WMI
+      event:
+          Image: 'C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe'
+          CommandLine: 'powershell -c "Get-WmiObject Win32_ShadowCopy | ForEach-Object { $_.Delete() }"'
+should_not_match:
+    - description: Listing shadow copies only
+      event:
+          Image: 'C:\Windows\System32\vssadmin.exe'
+          CommandLine: 'vssadmin list shadows'
+    - description: bcdedit enumerating boot entries
+      event:
+          Image: 'C:\Windows\System32\bcdedit.exe'
+          CommandLine: 'bcdedit /enum'

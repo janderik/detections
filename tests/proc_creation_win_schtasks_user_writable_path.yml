@@ -1,0 +1,19 @@
+rule: rules/windows/process_creation/proc_creation_win_schtasks_user_writable_path.yml
+should_match:
+    - description: Task running a payload from Users\Public every minute
+      event:
+          Image: 'C:\Windows\System32\schtasks.exe'
+          CommandLine: 'schtasks /create /sc minute /mo 1 /tn "WinUpdate" /tr "C:\Users\Public\upd.exe" /f'
+    - description: Dash syntax and environment variable path
+      event:
+          Image: 'C:\Windows\System32\schtasks.exe'
+          CommandLine: 'schtasks -create -sc onlogon -tn Sync -tr "%APPDATA%\sync\sync.exe"'
+should_not_match:
+    - description: Task pointing to Program Files
+      event:
+          Image: 'C:\Windows\System32\schtasks.exe'
+          CommandLine: 'schtasks /create /sc daily /tn Backup /tr "C:\Program Files\Backup\agent.exe"'
+    - description: Querying tasks that reference Temp
+      event:
+          Image: 'C:\Windows\System32\schtasks.exe'
+          CommandLine: 'schtasks /query /fo LIST /v > C:\Windows\Temp\tasks.txt'

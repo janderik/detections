@@ -1,0 +1,44 @@
+title: Web Server Process Spawning Shell or Recon Tool
+id: e4861ab1-290d-47ff-b82c-7f15a1a0f7fb
+status: test
+description: |
+    Detects a web server or application worker (IIS, Apache, Nginx, PHP, Tomcat, Exchange UM) starting a shell
+    or a reconnaissance binary. This is the behavioral footprint of a web shell being used.
+references:
+    - https://attack.mitre.org/techniques/T1505/003/
+    - https://attack.mitre.org/techniques/T1190/
+author: Jandérik Marins
+date: 2026-11-27
+tags:
+    - attack.persistence
+    - attack.t1505.003
+    - attack.initial-access
+    - attack.t1190
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_parent:
+        ParentImage|endswith:
+            - '\w3wp.exe'
+            - '\httpd.exe'
+            - '\nginx.exe'
+            - '\php-cgi.exe'
+            - '\tomcat.exe'
+            - '\tomcat9.exe'
+            - '\UMWorkerProcess.exe'
+    selection_child:
+        Image|endswith:
+            - '\cmd.exe'
+            - '\powershell.exe'
+            - '\pwsh.exe'
+            - '\whoami.exe'
+            - '\net.exe'
+            - '\net1.exe'
+            - '\nltest.exe'
+            - '\systeminfo.exe'
+            - '\certutil.exe'
+    condition: all of selection_*
+falsepositives:
+    - Web applications that legitimately shell out (rare and should be documented per server).
+level: high

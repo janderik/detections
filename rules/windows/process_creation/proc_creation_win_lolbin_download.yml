@@ -1,0 +1,41 @@
+title: File Download via Certutil or Bitsadmin
+id: a3337f05-5880-41c0-9178-6460ff5ec77a
+status: test
+description: |
+    Detects built-in Windows binaries abused to download files from the internet:
+    certutil with urlcache/verifyctl and bitsadmin /transfer.
+references:
+    - https://attack.mitre.org/techniques/T1105/
+    - https://attack.mitre.org/techniques/T1197/
+author: Jandérik Marins
+date: 2026-11-27
+tags:
+    - attack.command-and-control
+    - attack.t1105
+    - attack.stealth
+    - attack.t1197
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_certutil:
+        - Image|endswith: '\certutil.exe'
+        - OriginalFileName: 'CertUtil.exe'
+    selection_certutil_cmd:
+        CommandLine|contains:
+            - 'urlcache'
+            - 'verifyctl'
+    selection_bitsadmin:
+        - Image|endswith: '\bitsadmin.exe'
+        - OriginalFileName: 'bitsadmin.exe'
+    selection_bitsadmin_cmd:
+        CommandLine|windash|contains: '/transfer'
+    selection_url:
+        CommandLine|contains:
+            - 'http://'
+            - 'https://'
+            - 'ftp://'
+    condition: selection_url and ((selection_certutil and selection_certutil_cmd) or (selection_bitsadmin and selection_bitsadmin_cmd))
+falsepositives:
+    - Old administrative scripts that still use certutil or bitsadmin to fetch files.
+level: high

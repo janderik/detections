@@ -1,0 +1,35 @@
+title: Directory Replication Requested by Non-Machine Account (DCSync)
+id: a981cbc4-e3dc-4d63-9fdf-86b64421f998
+status: test
+description: |
+    Detects directory replication rights (DS-Replication-Get-Changes, -All and -In-Filtered-Set) being exercised
+    by an account that is not a domain controller. This is how DCSync pulls password hashes, including krbtgt.
+references:
+    - https://attack.mitre.org/techniques/T1003/006/
+author: Jandérik Marins
+date: 2026-11-27
+tags:
+    - attack.credential-access
+    - attack.t1003.006
+logsource:
+    product: windows
+    service: security
+    definition: 'Requires Audit Directory Service Access with SACL on the domain object'
+detection:
+    selection:
+        EventID: 4662
+        AccessMask: '0x100'
+        Properties|contains:
+            - '1131f6aa-9c07-11d1-f79f-00c04fc2dcd2'
+            - '1131f6ad-9c07-11d1-f79f-00c04fc2dcd2'
+            - '89e95b76-444d-4c62-991a-0facbeda640c'
+    filter_main_dc_accounts:
+        SubjectUserName|endswith: '$'
+    filter_optional_entra_connect:
+        SubjectUserName|startswith:
+            - 'MSOL_'
+            - 'AAD_'
+    condition: selection and not 1 of filter_main_* and not 1 of filter_optional_*
+falsepositives:
+    - Identity synchronization tools other than Entra Connect. Add their service accounts as filters.
+level: high

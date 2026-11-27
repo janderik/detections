@@ -1,0 +1,23 @@
+rule: rules/windows/process_creation/proc_creation_win_defender_tampering.yml
+should_match:
+    - description: Real-time monitoring disabled
+      event:
+          Image: 'C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe'
+          OriginalFileName: 'PowerShell.EXE'
+          CommandLine: 'powershell Set-MpPreference -DisableRealtimeMonitoring $true'
+    - description: Whole drive excluded
+      event:
+          Image: 'C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe'
+          OriginalFileName: 'PowerShell.EXE'
+          CommandLine: 'powershell -c Add-MpPreference -ExclusionPath C:\'
+should_not_match:
+    - description: Protection being turned back on
+      event:
+          Image: 'C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe'
+          OriginalFileName: 'PowerShell.EXE'
+          CommandLine: 'powershell Set-MpPreference -DisableRealtimeMonitoring $false'
+    - description: Signature update
+      event:
+          Image: 'C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe'
+          OriginalFileName: 'PowerShell.EXE'
+          CommandLine: 'powershell Update-MpSignature'

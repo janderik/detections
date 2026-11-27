@@ -1,0 +1,28 @@
+rule: rules/windows/builtin/security/win_security_kerberoasting_rc4.yml
+should_match:
+    - description: RC4 ticket for a SQL service account
+      event:
+          EventID: 4769
+          TicketEncryptionType: '0x17'
+          Status: '0x0'
+          ServiceName: 'svc_sql'
+          TargetUserName: 'joao@CORP.LOCAL'
+should_not_match:
+    - description: AES ticket for the same service
+      event:
+          EventID: 4769
+          TicketEncryptionType: '0x12'
+          Status: '0x0'
+          ServiceName: 'svc_sql'
+    - description: RC4 ticket for a computer account
+      event:
+          EventID: 4769
+          TicketEncryptionType: '0x17'
+          Status: '0x0'
+          ServiceName: 'FS01$'
+    - description: Failed request
+      event:
+          EventID: 4769
+          TicketEncryptionType: '0x17'
+          Status: '0x1b'
+          ServiceName: 'svc_sql'

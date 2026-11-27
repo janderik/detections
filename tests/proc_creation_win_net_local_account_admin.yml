@@ -1,0 +1,23 @@
+rule: rules/windows/process_creation/proc_creation_win_net_local_account_admin.yml
+should_match:
+    - description: Backdoor user created
+      event:
+          Image: 'C:\Windows\System32\net.exe'
+          OriginalFileName: 'net.exe'
+          CommandLine: 'net user suporte P@ssw0rd123 /add'
+    - description: Account added to the Brazilian Portuguese Administrators group
+      event:
+          Image: 'C:\Windows\System32\net1.exe'
+          OriginalFileName: 'net1.exe'
+          CommandLine: 'net1 localgroup Administradores suporte /add'
+should_not_match:
+    - description: Listing local users
+      event:
+          Image: 'C:\Windows\System32\net.exe'
+          OriginalFileName: 'net.exe'
+          CommandLine: 'net user'
+    - description: Adding someone to a non-privileged group
+      event:
+          Image: 'C:\Windows\System32\net.exe'
+          OriginalFileName: 'net.exe'
+          CommandLine: 'net localgroup "Remote Desktop Users" joao /add'

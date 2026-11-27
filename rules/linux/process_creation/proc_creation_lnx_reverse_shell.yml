@@ -1,0 +1,40 @@
+title: Linux Reverse Shell One-Liner
+id: f0025c74-d545-429c-95b5-f3b47eee5135
+status: test
+description: |
+    Detects common reverse shell one-liners on Linux: bash redirection to /dev/tcp or /dev/udp,
+    netcat with -e/-c, and Python spawning a PTY over a socket.
+references:
+    - https://attack.mitre.org/techniques/T1059/004/
+author: Jandérik Marins
+date: 2026-11-27
+tags:
+    - attack.execution
+    - attack.t1059.004
+logsource:
+    category: process_creation
+    product: linux
+detection:
+    selection_devtcp:
+        CommandLine|contains:
+            - '/dev/tcp/'
+            - '/dev/udp/'
+    selection_netcat_img:
+        Image|endswith:
+            - '/nc'
+            - '/ncat'
+            - '/netcat'
+            - '/nc.traditional'
+    selection_netcat_cmd:
+        CommandLine|contains:
+            - ' -e '
+            - ' -c '
+    selection_python_pty:
+        CommandLine|contains|all:
+            - 'socket'
+            - 'connect'
+            - 'pty.spawn'
+    condition: selection_devtcp or all of selection_netcat_* or selection_python_pty
+falsepositives:
+    - Health-check scripts that use bash /dev/tcp to test if a port is open. Filter them by parent process.
+level: high

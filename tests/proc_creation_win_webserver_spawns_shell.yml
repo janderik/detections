@@ -1,0 +1,23 @@
+rule: rules/windows/process_creation/proc_creation_win_webserver_spawns_shell.yml
+should_match:
+    - description: IIS worker running whoami
+      event:
+          ParentImage: 'C:\Windows\System32\inetsrv\w3wp.exe'
+          Image: 'C:\Windows\System32\whoami.exe'
+          CommandLine: 'whoami /all'
+    - description: Exchange UM worker opening cmd
+      event:
+          ParentImage: 'C:\Program Files\Microsoft\Exchange Server\V15\Bin\UMWorkerProcess.exe'
+          Image: 'C:\Windows\System32\cmd.exe'
+          CommandLine: 'cmd.exe /c net user'
+should_not_match:
+    - description: IIS worker starting the .NET compiler
+      event:
+          ParentImage: 'C:\Windows\System32\inetsrv\w3wp.exe'
+          Image: 'C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe'
+          CommandLine: 'csc.exe /noconfig @"C:\Windows\Temp\x.cmdline"'
+    - description: Explorer starting cmd
+      event:
+          ParentImage: 'C:\Windows\explorer.exe'
+          Image: 'C:\Windows\System32\cmd.exe'
+          CommandLine: 'cmd.exe'

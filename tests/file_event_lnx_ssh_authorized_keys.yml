@@ -1,0 +1,19 @@
+rule: rules/linux/file_event/file_event_lnx_ssh_authorized_keys.yml
+should_match:
+    - description: Key appended to root
+      event:
+          Image: '/usr/bin/bash'
+          TargetFilename: '/root/.ssh/authorized_keys'
+    - description: Legacy authorized_keys2 for a service user
+      event:
+          Image: '/usr/bin/tee'
+          TargetFilename: '/home/deploy/.ssh/authorized_keys2'
+should_not_match:
+    - description: known_hosts updated by ssh client
+      event:
+          Image: '/usr/bin/ssh'
+          TargetFilename: '/home/joao/.ssh/known_hosts'
+    - description: SSH server configuration edited
+      event:
+          Image: '/usr/bin/vim'
+          TargetFilename: '/etc/ssh/sshd_config'

@@ -1,0 +1,42 @@
+title: Active Directory Privileged Group or Trust Discovery
+id: 5ab339a3-a784-486e-89e1-3c0515f451f1
+status: test
+description: |
+    Detects enumeration of high-privilege domain groups with net.exe (including the Brazilian Portuguese names
+    "Admins. do domínio" and "Administradores de empresa") and domain trust/DC discovery with nltest.
+references:
+    - https://attack.mitre.org/techniques/T1069/002/
+    - https://attack.mitre.org/techniques/T1482/
+author: Jandérik Marins
+date: 2026-11-27
+tags:
+    - attack.discovery
+    - attack.t1069.002
+    - attack.t1482
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_net_img:
+        Image|endswith:
+            - '\net.exe'
+            - '\net1.exe'
+    selection_net_cmd:
+        CommandLine|contains: ' group'
+        CommandLine|windash|contains: '/domain'
+    selection_net_group:
+        CommandLine|contains:
+            - 'domain admins'
+            - 'enterprise admins'
+            - 'admins. do dom'
+            - 'administradores de empresa'
+    selection_nltest:
+        Image|endswith: '\nltest.exe'
+        CommandLine|windash|contains:
+            - '/domain_trusts'
+            - '/all_trusts'
+            - '/dclist'
+    condition: all of selection_net_* or selection_nltest
+falsepositives:
+    - Domain administrators checking group membership. Correlate with the user and host.
+level: medium

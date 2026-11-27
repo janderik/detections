@@ -1,0 +1,16 @@
+rule: rules/windows/builtin/security/win_security_audit_log_cleared.yml
+should_match:
+    - description: Log cleared by an admin account
+      event:
+          EventID: 1102
+          Provider_Name: 'Microsoft-Windows-Eventlog'
+          SubjectUserName: 'adm.joao'
+should_not_match:
+    - description: Unrelated event with the same ID from another provider
+      event:
+          EventID: 1102
+          Provider_Name: 'Some-Third-Party-Agent'
+    - description: Successful logon
+      event:
+          EventID: 4624
+          Provider_Name: 'Microsoft-Windows-Security-Auditing'

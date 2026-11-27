@@ -1,0 +1,40 @@
+title: Local Account Created or Added to Administrators via Net
+id: e9aec8a3-c374-4daa-bbea-845475a0e5c4
+status: test
+description: |
+    Detects net.exe creating a local user or adding an account to the local Administrators group.
+    Includes the Portuguese group name "Administradores", common in Brazilian environments and often missed by English-only rules.
+references:
+    - https://attack.mitre.org/techniques/T1136/001/
+    - https://attack.mitre.org/techniques/T1098/
+author: Jandérik Marins
+date: 2026-11-27
+tags:
+    - attack.persistence
+    - attack.t1136.001
+    - attack.t1098
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_img:
+        - Image|endswith:
+              - '\net.exe'
+              - '\net1.exe'
+        - OriginalFileName:
+              - 'net.exe'
+              - 'net1.exe'
+    selection_user_add:
+        CommandLine|contains: ' user '
+        CommandLine|windash|contains: '/add'
+    selection_group_add:
+        CommandLine|contains: ' localgroup '
+        CommandLine|windash|contains: '/add'
+    selection_group_name:
+        CommandLine|contains:
+            - 'administrators'
+            - 'administradores'
+    condition: selection_img and (selection_user_add or (selection_group_add and selection_group_name))
+falsepositives:
+    - Provisioning scripts and help desk procedures. Review who ran it and from which host.
+level: medium

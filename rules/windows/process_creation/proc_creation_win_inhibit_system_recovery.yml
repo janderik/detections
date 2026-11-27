@@ -1,0 +1,45 @@
+title: Shadow Copies or Backup Catalog Deleted
+id: b698ef56-b96e-468a-9d52-341d51618e1d
+status: test
+description: |
+    Detects deletion of Volume Shadow Copies, the Windows backup catalog or disabling of boot recovery.
+    Ransomware operators do this right before encryption so the victim cannot roll back.
+references:
+    - https://attack.mitre.org/techniques/T1490/
+author: Jandérik Marins
+date: 2026-11-27
+tags:
+    - attack.impact
+    - attack.t1490
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_vssadmin:
+        Image|endswith: '\vssadmin.exe'
+        CommandLine|contains|all:
+            - 'delete'
+            - 'shadows'
+    selection_wmic:
+        Image|endswith: '\wmic.exe'
+        CommandLine|contains|all:
+            - 'shadowcopy'
+            - 'delete'
+    selection_wbadmin:
+        Image|endswith: '\wbadmin.exe'
+        CommandLine|contains|all:
+            - 'delete'
+            - 'catalog'
+    selection_bcdedit:
+        Image|endswith: '\bcdedit.exe'
+        CommandLine|contains|all:
+            - 'recoveryenabled'
+            - 'no'
+    selection_powershell:
+        CommandLine|contains|all:
+            - 'Win32_ShadowCopy'
+            - 'Delete'
+    condition: 1 of selection_*
+falsepositives:
+    - Backup software or administrators rotating shadow copies manually. Should be rare and is always worth a look.
+level: high

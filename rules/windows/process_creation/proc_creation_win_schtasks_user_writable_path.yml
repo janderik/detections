@@ -1,0 +1,35 @@
+title: Scheduled Task Created Pointing to User-Writable Path
+id: fa3fb3a6-ae7c-415a-8b4f-3b5c74aece9b
+status: test
+description: |
+    Detects schtasks creating a task whose action lives in a folder any user can write to
+    (AppData, Temp, Users\Public, ProgramData). Legitimate software rarely schedules binaries from these places.
+references:
+    - https://attack.mitre.org/techniques/T1053/005/
+author: Jandérik Marins
+date: 2026-11-27
+tags:
+    - attack.persistence
+    - attack.execution
+    - attack.t1053.005
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_img:
+        Image|endswith: '\schtasks.exe'
+    selection_create:
+        CommandLine|windash|contains: '/create'
+    selection_path:
+        CommandLine|contains:
+            - '\AppData\'
+            - '\Temp\'
+            - '\Users\Public\'
+            - '\ProgramData\'
+            - '%TEMP%'
+            - '%APPDATA%'
+            - '%PUBLIC%'
+    condition: all of selection_*
+falsepositives:
+    - Per-user updaters (browsers, chat apps) that install under AppData. Filter them by task name after baselining.
+level: medium

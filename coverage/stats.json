@@ -1,0 +1,75 @@
+{
+  "attack_version": "20.1",
+  "rules": 15,
+  "techniques": 19,
+  "parent_techniques": 15,
+  "tactics": 9,
+  "tactics_total": 15,
+  "tested_pct": 100,
+  "test_events": 61,
+  "by_level": {
+    "high": 10,
+    "medium": 5
+  },
+  "per_technique": {
+    "T1098.004": [
+      "SSH Authorized Keys File Modified"
+    ],
+    "T1059.004": [
+      "Linux Reverse Shell One-Liner"
+    ],
+    "T1685.005": [
+      "Security Event Log Cleared"
+    ],
+    "T1003.006": [
+      "Directory Replication Requested by Non-Machine Account (DCSync)"
+    ],
+    "T1558.003": [
+      "Kerberos Service Ticket Requested with RC4 Encryption"
+    ],
+    "T1069.002": [
+      "Active Directory Privileged Group or Trust Discovery"
+    ],
+    "T1482": [
+      "Active Directory Privileged Group or Trust Discovery"
+    ],
+    "T1685": [
+      "Microsoft Defender Disabled or Excluded via PowerShell"
+    ],
+    "T1490": [
+      "Shadow Copies or Backup Catalog Deleted"
+    ],
+    "T1105": [
+      "File Download via Certutil or Bitsadmin",
+      "PowerShell Download Cradle Executed In Memory"
+    ],
+    "T1197": [
+      "File Download via Certutil or Bitsadmin"
+    ],
+    "T1218.005": [
+      "Mshta Executing Remote or Inline Script"
+    ],
+    "T1136.001": [
+      "Local Account Created or Added to Administrators via Net"
+    ],
+    "T1098": [
+      "Local Account Created or Added to Administrators via Net"
+    ],
+    "T1059.001": [
+      "PowerShell Download Cradle Executed In Memory"
+    ],
+    "T1003.001": [
+      "LSASS Memory Dump via Comsvcs MiniDump"
+    ],
+    "T1053.005": [
+      "Scheduled Task Created Pointing to User-Writable Path"
+    ],
+    "T1505.003": [
+      "Web Server Process Spawning Shell or Recon Tool"
+    ],
+    "T1190": [
+      "Web Server Process Spawning Shell or Recon Tool"
+    ]
+  },
+  "updated": "2026-11-27"
+}

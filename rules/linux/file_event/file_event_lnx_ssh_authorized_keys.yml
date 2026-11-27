@@ -1,0 +1,25 @@
+title: SSH Authorized Keys File Modified
+id: 78591c69-c1bc-4d7d-8dfa-654342d9f85b
+status: test
+description: |
+    Detects writes to a user's authorized_keys file. Adding a key there gives an attacker
+    persistent passwordless SSH access that survives password resets.
+references:
+    - https://attack.mitre.org/techniques/T1098/004/
+author: Jandérik Marins
+date: 2026-11-27
+tags:
+    - attack.persistence
+    - attack.t1098.004
+logsource:
+    category: file_event
+    product: linux
+detection:
+    selection:
+        TargetFilename|endswith:
+            - '/.ssh/authorized_keys'
+            - '/.ssh/authorized_keys2'
+    condition: selection
+falsepositives:
+    - Configuration management (Ansible, Puppet, cloud-init) and administrators onboarding keys. Correlate with change tickets.
+level: medium

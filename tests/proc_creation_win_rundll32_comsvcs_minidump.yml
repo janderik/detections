@@ -1,0 +1,23 @@
+rule: rules/windows/process_creation/proc_creation_win_rundll32_comsvcs_minidump.yml
+should_match:
+    - description: Classic one-liner dumping LSASS by PID
+      event:
+          Image: 'C:\Windows\System32\rundll32.exe'
+          OriginalFileName: 'RUNDLL32.EXE'
+          CommandLine: 'rundll32.exe C:\Windows\System32\comsvcs.dll, MiniDump 624 C:\Users\Public\l.dmp full'
+    - description: Export called by ordinal and binary renamed
+      event:
+          Image: 'C:\Users\Public\svc.exe'
+          OriginalFileName: 'RUNDLL32.EXE'
+          CommandLine: 'svc.exe comsvcs.dll #24 624 C:\temp\out.bin full'
+should_not_match:
+    - description: Regular rundll32 call to a control panel applet
+      event:
+          Image: 'C:\Windows\System32\rundll32.exe'
+          OriginalFileName: 'RUNDLL32.EXE'
+          CommandLine: 'rundll32.exe shell32.dll,Control_RunDLL desk.cpl'
+    - description: Comsvcs mentioned by a non-rundll32 process
+      event:
+          Image: 'C:\Windows\System32\notepad.exe'
+          OriginalFileName: 'NOTEPAD.EXE'
+          CommandLine: 'notepad.exe C:\notes\comsvcs-minidump-research.txt'

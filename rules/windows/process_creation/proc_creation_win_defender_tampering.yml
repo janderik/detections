@@ -1,0 +1,35 @@
+title: Microsoft Defender Disabled or Excluded via PowerShell
+id: 3d9d2087-d910-4f46-926c-56b4498b8ec9
+status: test
+description: |
+    Detects PowerShell turning off Microsoft Defender protections (Set-MpPreference -Disable* $true)
+    or adding exclusions (Add-MpPreference -Exclusion*), a typical step before dropping malware.
+references:
+    - https://attack.mitre.org/techniques/T1685/
+author: Jandérik Marins
+date: 2026-11-27
+tags:
+    - attack.defense-impairment
+    - attack.t1685
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_img:
+        - Image|endswith:
+              - '\powershell.exe'
+              - '\pwsh.exe'
+        - OriginalFileName:
+              - 'PowerShell.EXE'
+              - 'pwsh.dll'
+    selection_disable:
+        CommandLine|contains: 'Set-MpPreference'
+        CommandLine|re: '(?i)-Disable\w+\s+(\$true|1)\b'
+    selection_exclusion:
+        CommandLine|contains|all:
+            - 'Add-MpPreference'
+            - '-Exclusion'
+    condition: selection_img and (selection_disable or selection_exclusion)
+falsepositives:
+    - Software installers that register their own folders as exclusions. Review the excluded path.
+level: high

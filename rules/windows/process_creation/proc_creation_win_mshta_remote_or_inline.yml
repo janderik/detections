@@ -1,0 +1,30 @@
+title: Mshta Executing Remote or Inline Script
+id: 19fa1cfc-b292-42ea-b051-d0024b8df8d8
+status: test
+description: |
+    Detects mshta.exe loading an HTA from a URL or running inline JavaScript/VBScript.
+    Widely used in phishing chains to execute code through a signed Microsoft binary.
+references:
+    - https://attack.mitre.org/techniques/T1218/005/
+author: Jandérik Marins
+date: 2026-11-27
+tags:
+    - attack.stealth
+    - attack.t1218.005
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_img:
+        - Image|endswith: '\mshta.exe'
+        - OriginalFileName: 'MSHTA.EXE'
+    selection_cmd:
+        CommandLine|contains:
+            - 'http://'
+            - 'https://'
+            - 'javascript:'
+            - 'vbscript:'
+    condition: all of selection_*
+falsepositives:
+    - Legacy intranet HTA applications served over HTTP. Allow-list those URLs.
+level: high
